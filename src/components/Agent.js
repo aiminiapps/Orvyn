@@ -24,7 +24,7 @@ import { saveAs } from 'file-saver';
 import { useStore } from '@/lib/storage';
 
 
-const QuantumGround = () => {
+const Orvyn = () => {
   // Core state
   const [currentView, setCurrentView] = useState('chat');
   const [isLoading, setIsLoading] = useState(false);
@@ -48,7 +48,7 @@ const QuantumGround = () => {
     if (!store.conversation || store.conversation.length === 0) {
       const welcomeMessage = {
         role: 'assistant',
-        content: "Welcome to QuantumGround! I'm your AI assistant ready to transform your ideas into amazing app concepts. Describe what you want to build!",
+        content: "Welcome to Orvyn! I'm your AI assistant ready to transform your ideas into amazing app concepts. Describe what you want to build!",
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         id: `msg_${Date.now()}`,
         finalized: false
@@ -111,7 +111,7 @@ const QuantumGround = () => {
       const apiMessages = [
         {
           role: "system",
-          content: `You are QuantumGround AI, an expert app and game concept generator. Transform user prompts into structured app/game ideas with:
+          content: `You are Orvyn AI, an expert app and game concept generator. Transform user prompts into structured app/game ideas with:
 
 APP CONCEPT ANALYSIS:
 - Core concept and unique selling proposition
@@ -215,7 +215,7 @@ TONE: Professional yet exciting, like a creative studio consultant.`
     try {
       const codePrompt = {
         role: "system",
-        content: `You are an expert full-stack developer for QuantumGround AI. Generate production-ready, complete applications based on the concept provided.
+        content: `You are an expert full-stack developer for Orvyn AI. Generate production-ready, complete applications based on the concept provided.
 
 REQUIREMENTS:
 - Create a SINGLE HTML FILE with embedded CSS and JavaScript
@@ -309,7 +309,7 @@ Generate a complete, production-ready HTML application implementing this concept
 
     try {
       const timestamp = new Date().toISOString().replace(/[:.]/g, '-').split('T')[0];
-      const filename = `quantumground-app-${timestamp}-${Date.now()}.html`;
+      const filename = `Orvyn-app-${timestamp}-${Date.now()}.html`;
 
       const blob = new Blob([generatedCode], {
         type: 'text/html;charset=utf-8'
@@ -343,12 +343,12 @@ Generate a complete, production-ready HTML application implementing this concept
 
   // Share idea
   const handleShareIdea = async (message) => {
-    const shareText = `${message.content}\n\nGenerated with QuantumGround AI`;
+    const shareText = `${message.content}\n\nGenerated with Orvyn AI`;
 
     try {
       if (navigator.share) {
         await navigator.share({
-          title: 'QuantumGround App Concept',
+          title: 'Orvyn App Concept',
           text: shareText,
           url: window.location.href,
         });
@@ -441,7 +441,7 @@ Generate a complete, production-ready HTML application implementing this concept
                 {msg.role === 'assistant' && (
                   <div className="flex items-center space-x-2 mb-2">
                     <Image src="/agent/agentlogo.png" alt="AI" width={30} height={30} className="rounded-full" />
-                    <span className="text-xs text-gray-400">QuantumGround AI • {msg.timestamp}</span>
+                    <span className="text-xs text-gray-400">Orvyn AI • {msg.timestamp}</span>
                   </div>
                 )}
 
@@ -687,28 +687,28 @@ Generate a complete, production-ready HTML application implementing this concept
           }}
         >
           <motion.div
-            className="bg-gray-800 p-6 rounded-lg max-w-[90%] w-[400px] text-white"
+            className="bg-gray-800 glass-light p-6 rounded-lg max-w-[90%] w-[400px] text-black"
             initial={{ scale: 0.8 }}
             animate={{ scale: 1 }}
             exit={{ scale: 0.8 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-lg font-semibold mb-2">Code Generated Successfully!</h3>
-            <p className="text-sm text-gray-300 mb-4">
+            <h3 className="text-lg font-semibold mb-2 text-black">Code Generated Successfully!</h3>
+            <p className="text-sm text-gray-800 mb-4">
               Your app code is ready to download as a complete HTML file.
             </p>
 
             <div className="flex justify-center gap-3">
               <button
                 onClick={handleDownloadCode}
-                className="flex items-center space-x-1 px-4 py-2 bg-green-600 hover:bg-green-500 rounded-lg text-sm text-white transition-colors"
+                className="flex items-center space-x-1 px-4 py-2 bg-[#9174e8] hover:bg-[#9A80EB]/90 rounded-lg text-sm text-white transition-colors"
               >
                 <FiDownload />
                 <span>Download Code</span>
               </button>
               <button
                 onClick={() => setShowDownloadModal(false)}
-                className="flex items-center space-x-1 px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm text-gray-300 transition-colors"
+                className="flex items-center space-x-1 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-sm text-gray-300 transition-colors"
               >
                 <FiX />
                 <span>Close</span>
@@ -740,7 +740,7 @@ Generate a complete, production-ready HTML application implementing this concept
               <>
                 <FiLoader className="w-10 h-10 mx-auto mb-4 text-blue-500 animate-spin" />
                 <h3 className="text-lg font-semibold mb-2">Processing Idea...</h3>
-                <p className="text-sm text-gray-300 mb-4">Preparing your idea for QuantumGround HQ.</p>
+                <p className="text-sm text-gray-300 mb-4">Preparing your idea for Orvyn HQ.</p>
                 <div className="h-2 bg-gray-700 rounded-full overflow-hidden w-full">
                   <div
                     ref={hqProgressBarRef}
@@ -761,7 +761,7 @@ Generate a complete, production-ready HTML application implementing this concept
               <>
                 <FiCheckCircle className="w-10 h-10 mx-auto mb-4 text-green-500" />
                 <h3 className="text-lg font-semibold mb-2">Idea Sent!</h3>
-                <p className="text-sm text-gray-300">Your idea has been successfully sent to QuantumGround HQ.</p>
+                <p className="text-sm text-gray-300">Your idea has been successfully sent to Orvyn HQ.</p>
               </>
             )}
             {hqProcessingStage === 'error' && (
@@ -779,7 +779,7 @@ Generate a complete, production-ready HTML application implementing this concept
 
   // Main render
   return (
-    <div className="text-white flex flex-col max-w-md mx-auto min-h-screen">
+    <div className="text-black flex flex-col max-w-md mx-auto min-h-screen">
       {/* Header */}
       <motion.div
         className="py-3 border-b border-gray-700 sticky top-0 z-10" // Kept header background
@@ -788,19 +788,19 @@ Generate a complete, production-ready HTML application implementing this concept
       >
         <div className="flex items-center justify-between px-4">
           <div>
-            <h1 className="text-xl font-semibold text-white">QuantumGround</h1>
-            <p className="text-xs text-gray-400">AI-Powered App Generation</p>
+            <h1 className="text-xl font-semibold text-black">Orvyn</h1>
+            <p className="text-xs text-gray-700">AI-Powered App Generation</p>
           </div>
           <div className="flex items-center space-x-2">
-            <FiTrendingUp className="text-blue-500" />
-            <span className="text-xs text-gray-300">
+            <FiTrendingUp className="text-green-500" />
+            <span className="text-xs text-gray-800">
               {store.userStats?.progressValue || 0}% Level
             </span>
           </div>
         </div>
 
         {/* Navigation */}
-        <div className="flex justify-around mt-3">
+        <div className="flex justify-around mt-2">
           {[
             { id: 'chat', icon: FiHome, label: 'Generate' },
             { id: 'myground', icon: FiUser, label: 'MyGround' },
@@ -811,7 +811,7 @@ Generate a complete, production-ready HTML application implementing this concept
               className={`flex gap-1.5 items-center py-2 px-4 rounded-lg transition-all ${
                 currentView === tab.id
                   ? 'bg-blue-500 text-white'
-                  : 'text-gray-400 hover:text-gray-300 hover:bg-gray-700'
+                  : 'text-gray-800 hover:text-gray-300 hover:bg-gray-700'
               }`}
             >
               <tab.icon className="w-5 h-5 mb-1" />
@@ -857,4 +857,4 @@ Generate a complete, production-ready HTML application implementing this concept
   );
 };
 
-export default QuantumGround;
+export default Orvyn;

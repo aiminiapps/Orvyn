@@ -149,12 +149,12 @@ const QuantumGallery = () => {
 
       {/* Project Info */}
       <div className="p-4">
-        <h3 className="font-semibold text-white text-lg mb-2 group-hover:text-purple-400 transition-colors line-clamp-2">
+        <h3 className="font-semibold text-black text-lg mb-2 group-hover:text-purple-400 transition-colors line-clamp-2">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>
           {project.title}
           </ReactMarkdown>
         </h3>
-        <p className="text-gray-400 text-xs font-thin line-clamp-2 mb-3">
+        <p className="text-gray-700 text-xs font-thin line-clamp-2 mb-3">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>
             {`${project.content.substring(0, 100)}...`}
           </ReactMarkdown>
@@ -164,7 +164,7 @@ const QuantumGallery = () => {
         <div className="flex items-center justify-between text-xs text-gray-400">
           <div className="flex items-center space-x-1">
             <FiUsers className="w-4 h-4 text-blue-400" />
-            <span className="font-medium text-white">{(project.users / 1000).toFixed(1)}k Users</span>
+            <span className="font-medium text-gray-900">{(project.users / 1000).toFixed(1)}k Users</span>
           </div>
           <span className="text-gray-500">{project.timestamp}</span>
         </div>
@@ -186,22 +186,22 @@ const QuantumGallery = () => {
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-gray-900 rounded-xl border border-gray-700 max-w-lg w-full max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl"
+        className="bg-gray-200 rounded-xl border border-gray-700 max-w-lg w-full max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl"
       >
         {/* Header */}
-        <div className="p-5 border-b border-gray-800 bg-gray-800/50 sticky top-0 backdrop-blur-md z-10">
+        <div className="p-5 border-b border-gray-800 bg-gray-300 sticky top-0 backdrop-blur-md z-10">
           <div className="flex items-start justify-between">
             <div>
-              <h2 className="text-xl font-bold text-white mb-1">
+              <h2 className="text-xl font-bold text-black mb-1">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {project.title}
               </ReactMarkdown>
               </h2>
-              <p className="text-sm text-gray-400">{project.finalized ? 'Finalized Project' : 'Draft Idea'}</p>
+              <p className="text-sm text-gray-800">{project.finalized ? 'Finalized Project' : 'Draft Idea'}</p>
             </div>
             <button
               onClick={onClose}
-              className="p-2 hover:bg-gray-700 rounded-full text-gray-400 hover:text-white transition-colors"
+              className="p-2 hover:bg-gray-700 rounded-full text-black transition-colors"
             >
               <IoCloseCircleOutline className="size-9" />
             </button>
@@ -212,26 +212,26 @@ const QuantumGallery = () => {
         <div className="p-5">
           {/* Stats */}
           <div className="grid grid-cols-2 gap-4 mb-6">
-            <div className="bg-gray-800 p-4 rounded-lg flex items-center justify-center space-x-3 border border-gray-700">
+            <div className="bg-gray-800 glass-light p-4 rounded-lg flex items-center justify-center space-x-3 border border-gray-700">
               <FiUsers className="text-blue-400 w-6 h-6" />
               <div>
                 <div className="text-blue-400 font-bold text-xl">{(project.users / 1000).toFixed(1)}k</div>
-                <div className="text-xs text-gray-400">Potential Users</div>
+                <div className="text-xs text-gray-700">Potential Users</div>
               </div>
             </div>
-            <div className="bg-gray-800 p-4 rounded-lg flex items-center justify-center space-x-3 border border-gray-700">
+            <div className="bg-gray-800 glass-light p-4 rounded-lg flex items-center justify-center space-x-3 border border-gray-700">
               {project.finalized ? <FiZap className="text-green-400 w-6 h-6" /> : <FiEdit3 className="text-yellow-400 w-6 h-6" />}
               <div>
-                <div className="text-white font-bold text-xl">{project.finalized ? 'Finalized' : 'Draft'}</div>
-                <div className="text-xs text-gray-400">Status</div>
+                <div className="text-black font-bold text-xl">{project.finalized ? 'Finalized' : 'Draft'}</div>
+                <div className="text-xs text-gray-700">Status</div>
               </div>
             </div>
           </div>
 
           {/* AI Generated Insight */}
-          <div className="mb-6 bg-gray-800 p-4 rounded-lg border border-gray-700">
+          <div className="mb-6 glass-light p-4 rounded-lg border border-gray-700">
             <div className="flex justify-between items-center mb-2">
-              <h3 className="text-white font-medium flex items-center space-x-2">
+              <h3 className="text-black font-medium flex items-center space-x-2">
                 <FiZap className="text-purple-400" />
                 <span>AI Insight</span>
               </h3>
@@ -261,11 +261,11 @@ const QuantumGallery = () => {
 
           {/* Full Description */}
           <div className="mb-6">
-            <h3 className="text-white font-medium mb-2 flex items-center space-x-2">
+            <h3 className="text-black font-medium mb-2 flex items-center space-x-2">
               <FiExternalLink className="text-orange-400" />
               <span>Full Description</span>
             </h3>
-            <div className="text-gray-300 text-sm leading-relaxed markdown-content">
+            <div className="text-gray-700 text-sm leading-relaxed markdown-content">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {project.content}
               </ReactMarkdown>
