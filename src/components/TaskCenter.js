@@ -95,7 +95,7 @@ const TaskCenter = () => {
               </div>
               <div className="flex items-center">
                 <div className={`w-12 h-6 rounded-full p-1 transition-colors duration-300 ${
-                  tasks.rtPost.completed ? 'bg-blue-500' : 'bg-gray-600'
+                  tasks.rtPost.completed ? 'bg-pink-500' : 'bg-gray-300'
                 }`}>
                   <div className={`w-4 h-4 rounded-full bg-white transition-transform duration-300 ${
                     tasks.rtPost.completed ? 'translate-x-6' : 'translate-x-0'
@@ -136,7 +136,7 @@ const TaskCenter = () => {
               </div>
               <div className="flex items-center">
                 <div className={`w-12 h-6 rounded-full p-1 transition-colors duration-300 ${
-                  tasks.followX.completed ? 'bg-blue-500' : 'bg-gray-600'
+                  tasks.followX.completed ? 'bg-pink-500' : 'bg-gray-300'
                 }`}>
                   <div className={`w-4 h-4 rounded-full bg-white transition-transform duration-300 ${
                     tasks.followX.completed ? 'translate-x-6' : 'translate-x-0'
@@ -171,7 +171,7 @@ const TaskCenter = () => {
               </div>
               <div className="flex items-center">
                 <div className={`w-12 h-6 rounded-full p-1 transition-colors duration-300 ${
-                  tasks.inviteFive.completed ? 'bg-blue-500' : 'bg-gray-600'
+                  tasks.inviteFive.completed ? 'bg-pink-500' : 'bg-gray-300'
                 }`}>
                   <div className={`w-4 h-4 rounded-full bg-white transition-transform duration-300 ${
                     tasks.inviteFive.completed ? 'translate-x-6' : 'translate-x-0'
