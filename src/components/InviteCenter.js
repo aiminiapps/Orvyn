@@ -3,7 +3,7 @@ import { Copy, Share2, CheckCircle } from 'lucide-react';
 import Image from 'next/image';
 
 function InviteCenter() {
-  const [inviteCode] = useState('QGD2025');
+  const [inviteCode] = useState('ORVN2025');
   const [copySuccess, setCopySuccess] = useState(false);
 
   useEffect(() => {
@@ -39,7 +39,7 @@ function InviteCenter() {
 
   const handleInviteTraders = () => {
     const inviteLink = generateInviteLink();
-    const shareText = `🚀Deploy apps. Remix modules. Govern with $QGD.
+    const shareText = `🚀Deploy apps. Remix modules. Govern with $ORVN.
 QuantumGround is where AI builds and you create.
 
 Use my invite code: ${inviteCode}
@@ -53,7 +53,7 @@ Join now: ${inviteLink}`;
       // Fallback for web
       if (navigator.share) {
         navigator.share({
-          title: 'Join QGD Trading Platform',
+          title: 'Join ORVN Trading Platform',
           text: shareText,
           url: inviteLink
         });
@@ -71,12 +71,9 @@ Join now: ${inviteLink}`;
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="text-3xl font-semibold text-white">
+            <h1 className="text-3xl font-semibold text-black">
               Invite Traders
             </h1>
-            <div className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg">
-                <Image src='/agent/agentlogo.png' alt='logo' width={100} height={150}/>
-            </div>
           </div>
         </div>
         <div className="relative mb-8 flex items-center justify-center">
@@ -85,14 +82,14 @@ Join now: ${inviteLink}`;
 
         {/* How It Works Steps */}
         <div className="space-y-4 mb-8">
-          <h1 className='text-gray-200 text-xl font-semibold'>How It Works - Invite to Earn</h1>
+          <h1 className='text-black text-xl font-semibold'>How It Works - Invite to Earn</h1>
           <div>
-            <h2 className='text-gray-200 text-xl font-medium'>Share Your Invitation Link</h2>
-            <p className='text-gray-300 py-1'>Invite others to QGD by sharing your personal referral link. For each successful join, you unlock a strategic opportunity.</p>
-            <h2 className='text-gray-200 text-xl font-medium mt-4'>Your Friends Join QGD</h2>
-            <p className='text-gray-300 py-1'>They start submitting predictions, engaging with AI agents, and earning QGD Points.</p>
-            <h2 className='text-gray-200 text-xl font-medium mt-4'>1 Friend = 1 Agent LICENSE</h2>
-            <p className='text-gray-300 py-1'>Each referral gives you an Agent License, which allows you to submit premium predictions, earn bonus rewards, or access exclusive AI missions.<br/>(Each pass is worth up to 3,000 QGD Points based on your performance.)</p>
+            <h2 className='text-gray-800 text-xl font-medium'>Share Your Invitation Link</h2>
+            <p className='text-gray-700 py-1'>Invite others to ORVN by sharing your personal referral link. For each successful join, you unlock a strategic opportunity.</p>
+            <h2 className='text-gray-800 text-xl font-medium mt-4'>Your Friends Join ORVN</h2>
+            <p className='text-gray-700 py-1'>They start submitting predictions, engaging with AI agents, and earning ORVN Points.</p>
+            <h2 className='text-gray-800 text-xl font-medium mt-4'>1 Friend = 1 Agent LICENSE</h2>
+            <p className='text-gray-700 py-1'>Each referral gives you an Agent License, which allows you to submit premium predictions, earn bonus rewards, or access exclusive AI missions.<br/>(Each pass is worth up to 3,000 ORVN Points based on your performance.)</p>
           </div>
         </div>
 
@@ -140,8 +137,8 @@ Join now: ${inviteLink}`;
 
         {/* Footer */}
         <div className="mt-8 text-center">
-          <p className="text-xs text-gray-400">
-            Share QGD with friends and earn together! 
+          <p className="text-xs text-gray-600">
+            Share ORVN with friends and earn together! 
           </p>
         </div>
       </div>
