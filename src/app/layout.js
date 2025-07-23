@@ -13,29 +13,29 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "QuantumGround | Prompt-to-App Generator",
+  title: "Orvyn | Prompt-to-App Generator",
   description:
-    "QuantumGround is an AI-powered Telegram Mini-App that turns natural language prompts into full app or game concepts. Save, manage, and share your AI-generated creations instantly.",
+    "Orvyn is an AI-powered Telegram Mini-App that turns natural language prompts into full app or game concepts. Save, manage, and share your AI-generated creations instantly.",
   keywords:
-    "AI app generator, Telegram mini-app, prompt to app, app idea generator, game ideas, AI app assistant, QuantumGround, AI prompt engine, creative AI, app concept creator",
-  authors: [{ name: "QuantumGround" }],
-  creator: "QuantumGround",
-  publisher: "QuantumGround",
+    "AI app generator, Telegram mini-app, prompt to app, app idea generator, game ideas, AI app assistant, Orvyn, AI prompt engine, creative AI, app concept creator",
+  authors: [{ name: "Orvyn" }],
+  creator: "Orvyn",
+  publisher: "Orvyn",
   robots: "index, follow",
   openGraph: {
-    title: "QuantumGround | Prompt-to-App Generator",
+    title: "Orvyn | Prompt-to-App Generator",
     description:
       "Turn simple prompts into full app ideas. Explore, save, and share game and app concepts using AI — right inside Telegram.",
-    url: "https://quantumground.vercel.app/",
-    siteName: "QuantumGround",
+    url: "https://Orvyn.vercel.app/",
+    siteName: "Orvyn",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "QuantumGround | Prompt-to-App Generator",
+    title: "Orvyn | Prompt-to-App Generator",
     description:
       "Generate app ideas with AI directly from your Telegram. Save, manage, and share your creative prompts effortlessly.",
-    creator: "@QuantumGroundAI",
+    creator: "@orvynai",
   },
   viewport:
     "width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover",
@@ -43,7 +43,7 @@ export const metadata = {
   classification:
     "Telegram Mini App, Prompt-to-App Generator, AI App Creator, App Ideation Tool",
   other: {
-    "application-name": "QuantumGround",
+    "application-name": "Orvyn",
     "mobile-web-app-capable": "yes",
     "mobile-web-app-status-bar-style": "black-translucent",
     "format-detection": "telephone=no",

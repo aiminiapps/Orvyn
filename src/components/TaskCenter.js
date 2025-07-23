@@ -105,7 +105,7 @@ const TaskCenter = () => {
             </div>
             {!tasks.rtPost.completed && (
               <button
-                onClick={() => handleTask('rtPost', 1000, () => window.open('https://x.com/ORVNaispace/status/1940244323817464279', '_blank'))}
+                onClick={() => handleTask('rtPost', 1000, () => window.open('https://x.com/orvynai', '_blank'))}
                 className="w-full mt-3 py-2 glass-light glass-blue rounded-xl text-gray-900 font-medium transition-all duration-300"
               >
                 Retweet & Claim
@@ -149,7 +149,7 @@ const TaskCenter = () => {
                 onClick={() =>
                   handleTask('followX', 1000, () => {
                     setTwitterFollowCompleted(true);
-                    window.open('https://x.com/ORVNaispace', '_blank');
+                    window.open('https://x.com/orvynai', '_blank');
                   })
                 }
                 className="w-full mt-3 py-2 glass-light glass-blue rounded-xl text-gray-900 font-medium transition-all duration-300"

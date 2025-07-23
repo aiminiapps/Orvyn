@@ -18,8 +18,8 @@ function InviteCenter() {
   }, []);
 
   const generateInviteLink = () => {
-    const baseUrl = 'https://t.me/quantumg_bot';
-    return `https://t.me/quantumg_bot`;
+    const baseUrl = 'https://t.me/orvynai';
+    return `https://t.me/orvynai`;
   };
 
   const handleCopyCode = async () => {
