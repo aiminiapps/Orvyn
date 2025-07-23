@@ -348,7 +348,7 @@ function TelegramMiniApp() {
         startEarningTimer={startEarningTimer}
       />
       <div className="flex justify-between items-center">
-        <h2 className="text-white text-2xl font-semibold">Explore Ideas</h2>
+        <h2 className="text-black text-2xl font-semibold">Explore Ideas</h2>
         {/* <button
           onClick={() => handleTabNavigation('dataCenter')}
           className="text-gray-300 text-sm hover:text-white transition-colors"

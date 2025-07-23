@@ -94,7 +94,7 @@ Concept: "${idea.title}: ${idea.description}"`;
       const apiMessages = [
         {
           role: "system",
-          content: `You are QuantumGround AI, an expert app and game concept explainer. Provide detailed, structured analysis for given ideas.`
+          content: `You are Orvyn AI, an expert app and game concept explainer. Provide detailed, structured analysis for given ideas.`
         },
         {
           role: "user",
@@ -203,9 +203,9 @@ Concept: "${idea.title}: ${idea.description}"`;
 
 
   return (
-    <div className="h-full min-h-screen flex flex-col items-center justify-start text-white relative overflow-hidden">
+    <div className="h-full min-h-screen flex flex-col items-center justify-start text-black relative overflow-hidden">
       {/* Main Content Area */}
-      <div className="relative z-10 flex-1 flex flex-col items-center w-full max-w-md mx-auto py-4">
+      <div className="relative z-10 flex-1 flex flex-col items-center w-full max-w-md mx-auto">
         {selectedIdeaForExplanation ? (
           // AI Explanation View
           <motion.div
@@ -218,11 +218,11 @@ Concept: "${idea.title}: ${idea.description}"`;
           >
             <button
               onClick={handleGoBack}
-              className="self-start mb-4 text-gray-300 hover:text-white flex items-center transition-colors"
+              className="self-start mb-4 text-gray-700 hover:text-black flex items-center transition-colors"
             >
               <FiChevronLeft className="mr-1" /> Back to Ideas
             </button>
-            <h2 className="text-2xl font-bold text-white mb-4 text-center">
+            <h2 className="text-2xl font-bold text-black mb-4 text-center">
                 {selectedIdeaForExplanation.title}
             </h2>
 
@@ -233,13 +233,13 @@ Concept: "${idea.title}: ${idea.description}"`;
                 exit={{ opacity: 0, y: -20 }}
                 className="flex justify-center items-center h-48"
               >
-                <div className="bg-gray-800 rounded-2xl p-6 border border-gray-700">
+                <div className="rounded-2xl p-6 border border-gray-700">
                   <div className="flex space-x-2">
-                    <div className="w-4 h-4 bg-blue-500 rounded-full animate-bounce"></div>
-                    <div className="w-4 h-4 bg-purple-500 rounded-full animate-bounce" style={{ animationDelay: '0.15s' }}></div>
-                    <div className="w-4 h-4 bg-blue-500 rounded-full animate-bounce" style={{ animationDelay: '0.3s' }}></div>
+                    <div className="w-4 h-4 bg-[#9A80EB] rounded-full animate-bounce"></div>
+                    <div className="w-4 h-4 bg-[#FDB5FF] rounded-full animate-bounce" style={{ animationDelay: '0.15s' }}></div>
+                    <div className="w-4 h-4 bg-[#9A80EB] rounded-full animate-bounce" style={{ animationDelay: '0.3s' }}></div>
                   </div>
-                  <p className="mt-4 text-gray-400 text-sm">Generating detailed analysis...</p>
+                  <p className="mt-4 text-gray-800 text-sm">Generating detailed analysis...</p>
                 </div>
               </motion.div>
             ) : (
@@ -250,14 +250,14 @@ Concept: "${idea.title}: ${idea.description}"`;
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.3 }}
-                  className="bg-gray-800 p-6 rounded-2xl border border-gray-700 shadow-xl w-full max-w-md mx-auto mb-4 custom-scrollbar overflow-y-auto max-h-[70vh]"
+                  className="bg-gray-800 glass p-6 rounded-2xl border border-gray-700 shadow-xl w-full max-w-md mx-auto mb-4 custom-scrollbar overflow-y-auto max-h-[70vh]"
                   ref={aiResponseContainerRef}
                 >
                   <div className="flex items-center space-x-3 mb-3">
                     <Image src="/agent/agentlogo.png" alt="AI" width={35} height={35} className="rounded-full" />
-                    <span className="text-sm text-gray-400">QuantumGround AI • {aiExplanation.timestamp}</span>
+                    <span className="text-sm text-gray-700">Orvyn AI • {aiExplanation.timestamp}</span>
                   </div>
-                  <div className="text-gray-200 text-base leading-relaxed markdown-content">
+                  <div className="text-gray-800 text-base leading-relaxed markdown-content">
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>
                       {aiExplanation.content}
                     </ReactMarkdown>
@@ -287,11 +287,11 @@ Concept: "${idea.title}: ${idea.description}"`;
                   className="bg-gray-800 glass p-5 rounded-2xl border border-gray-700 shadow-lg flex flex-col justify-between"
                 >
                   <div>
-                    <h3 className="text-xl font-semibold text-white mb-2">{idea.title}</h3>
-                    <p className="text-gray-300 text-sm mb-3 line-clamp-3">{idea.description}</p>
+                    <h3 className="text-xl font-semibold text-black mb-2">{idea.title}</h3>
+                    <p className="text-gray-700 text-sm mb-3 line-clamp-3">{idea.description}</p>
                     <div className="flex flex-wrap gap-2 mb-4">
                       {idea.tags.map((tag) => (
-                        <span key={tag} className="text-xs px-2 py-1 rounded-full bg-blue-900 text-blue-300">
+                        <span key={tag} className="text-xs glass-dark px-2 py-1 rounded-full">
                           {tag}
                         </span>
                       ))}
@@ -300,7 +300,7 @@ Concept: "${idea.title}: ${idea.description}"`;
                   <div className="flex flex-col sm:flex-row gap-2 mt-auto">
                     <motion.button
                       onClick={() => handleExplainWithAI(idea)}
-                      className="flex-1 bg-blue-600 text-white rounded-lg px-4 py-3 flex items-center justify-center text-sm font-medium hover:from-purple-700 hover:to-blue-700 transition-all shadow-md"
+                      className="flex-1 glass-light glass-blue bg-blue-600 text-white rounded-lg px-4 py-3 flex items-center justify-center text-sm font-medium hover:from-purple-700 hover:to-blue-700 transition-all shadow-md"
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                     >
@@ -320,7 +320,7 @@ Concept: "${idea.title}: ${idea.description}"`;
             </div>
             <motion.button
               onClick={() => setRandomIdeas(getRandomSubset(sampleIdeas, 3))} // Get new random ideas
-              className="w-full glass-dark bg-gray-700 text-gray-200 rounded-xl px-5 py-3 flex items-center justify-center text-lg font-medium hover:bg-gray-600 transition-all shadow-lg"
+              className="w-full glass-button bg-gray-700 text-gray-200 rounded-xl px-5 py-3 flex items-center justify-center text-lg font-medium hover:bg-gray-600 transition-all shadow-lg"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
