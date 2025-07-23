@@ -203,7 +203,7 @@ Concept: "${idea.title}: ${idea.description}"`;
 
 
   return (
-    <div className="h-full min-h-screen flex flex-col items-center justify-start text-black relative overflow-hidden">
+    <div className="h-full flex flex-col items-center justify-start text-black relative overflow-hidden">
       {/* Main Content Area */}
       <div className="relative z-10 flex-1 flex flex-col items-center w-full max-w-md mx-auto">
         {selectedIdeaForExplanation ? (
@@ -277,14 +277,14 @@ Concept: "${idea.title}: ${idea.description}"`;
             transition={{ type: 'spring', stiffness: 100, damping: 20 }}
             className="w-full"
           >
-            <div className="grid grid-cols-1 gap-4 mb-6">
+            <div className="grid grid-cols-1  mb-2">
               {randomIdeas.map((idea) => (
                 <motion.div
                   key={idea.id}
                   initial={{ opacity: 0, y: 50 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: randomIdeas.indexOf(idea) * 0.1 }}
-                  className="bg-gray-800 glass p-5 rounded-2xl border border-gray-700 shadow-lg flex flex-col justify-between"
+                  className=" glass p-5 rounded-2xl border border-gray-700 shadow-lg flex flex-col justify-between"
                 >
                   <div>
                     <h3 className="text-xl font-semibold text-black mb-2">{idea.title}</h3>
@@ -320,16 +320,14 @@ Concept: "${idea.title}: ${idea.description}"`;
             </div>
             <motion.button
               onClick={() => setRandomIdeas(getRandomSubset(sampleIdeas, 3))} // Get new random ideas
-              className="w-full glass-button bg-gray-700 text-gray-200 rounded-xl px-5 py-3 flex items-center justify-center text-lg font-medium hover:bg-gray-600 transition-all shadow-lg"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+              className="w-full glass-button bg-gray-700 text-gray-200 rounded-xl px-5 flex items-center justify-center text-lg font-medium hover:bg-gray-600 transition-all shadow-lg"
             >
               <FiArrowRight className="mr-2" /> Show New Ideas
             </motion.button>
           </motion.div>
         )}
       </div>
-      <div className='h-20'/>
+      <div className='h-5'/>
     </div>
   );
 }

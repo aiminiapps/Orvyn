@@ -183,7 +183,7 @@ const SocialTask = () => {
   };
 
   return (
-    <div className="backdrop-blur-lg glass   rounded-xl p-4 border border-green-400/20 mb-6 border-l-2 border-l-green-500/30 border-r-2 border-r-green-500/30">
+    <div className="glass">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-black rounded-lg flex items-center justify-center">
@@ -227,7 +227,7 @@ const NavigationButtons = ({ setActiveTab, earningTimer, startEarningTimer }) =>
   };
 
   return (
-    <div className="grid grid-cols-4 gap-2 mb-6">
+    <div className="grid grid-cols-4 gap-2">
       <button onClick={() => handleNavClick('task')}>
       <div className="glass rounded-xl py-3 flex items-center justify-center ">
           <GoTasklist size={35} className='text-black' />
@@ -338,26 +338,26 @@ function TelegramMiniApp() {
   );
 
   const renderHomeContent = () => (
-    <div className="space-y-6">
-      <EarningTimer />
+    <div className="">
       <UserBalance />
-      <SocialTask />
       <NavigationButtons
         setActiveTab={handleTabNavigation}
         earningTimer={earningTimer}
         startEarningTimer={startEarningTimer}
       />
+      <SocialTask />
       <div className="flex justify-between items-center">
-        <h2 className="text-black text-2xl font-semibold">Explore Ideas</h2>
+        {/* <h2 className="text-black text-2xl font-semibold">Explore Ideas</h2> */}
         {/* <button
           onClick={() => handleTabNavigation('dataCenter')}
           className="text-gray-300 text-sm hover:text-white transition-colors"
-        >
+          >
           More
-        </button> */}
+          </button> */}
       </div>
       <DataCenterHome />
-      <div className="h-10" />
+      <EarningTimer />
+      <div className="h-20" />
     </div>
   );
 
