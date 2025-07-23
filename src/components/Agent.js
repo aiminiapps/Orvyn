@@ -441,14 +441,14 @@ Generate a complete, production-ready HTML application implementing this concept
                 {msg.role === 'assistant' && (
                   <div className="flex items-center space-x-2 mb-2">
                     <Image src="/agent/agentlogo.png" alt="AI" width={30} height={30} className="rounded-full" />
-                    <span className="text-xs text-gray-400">Orvyn AI • {msg.timestamp}</span>
+                    <span className="text-xs text-gray-700">Orvyn AI • {msg.timestamp}</span>
                   </div>
                 )}
 
                 <div className={`px-4 py-3 rounded-2xl ${
                   msg.role === 'user'
                     ? 'bg-blue-500 text-white ml-4'
-                    : 'bg-gray-800 text-gray-200 border text-sm border-gray-700'
+                    : 'bg-gray-200/80 text-gray-700 border text-sm border-gray-300'
                 }`}>
                   <ReactMarkdown remarkPlugins={[remarkGfm]}>
                     {msg.content}
@@ -480,7 +480,7 @@ Generate a complete, production-ready HTML application implementing this concept
 
                     <button
                       onClick={() => handleSaveIdea(msg)}
-                      className="flex items-center space-x-1 px-3 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-xs text-gray-300 transition-colors"
+                      className="flex glass-dark items-center space-x-1 px-3 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-xs text-gray-300 transition-colors"
                     >
                       <FiBookmark />
                       <span>Save</span>
@@ -488,7 +488,7 @@ Generate a complete, production-ready HTML application implementing this concept
 
                     <button
                       onClick={() => handleShareIdea(msg)}
-                      className="flex items-center space-x-1 px-3 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-xs text-gray-300 transition-colors"
+                      className="flex glass-light items-center space-x-1 px-3 py-1 bg-gray-700 hover:bg-gray-600 rounded-lg text-xs text-gray-300 transition-colors"
                     >
                       <FiShare2 />
                       <span>Share</span>
@@ -496,7 +496,7 @@ Generate a complete, production-ready HTML application implementing this concept
 
                     <button
                       onClick={() => handleSendToHQ(msg)}
-                      className="flex items-center space-x-1 px-3 py-1 bg-purple-600 hover:bg-purple-500 rounded-lg text-xs text-white transition-colors"
+                      className="flex glass-blue items-center space-x-1 px-3 py-1 bg-purple-600 hover:bg-purple-500 rounded-lg text-xs text-white transition-colors"
                     >
                       <FiArrowRight />
                       <span>Send to HQ</span>
@@ -506,7 +506,7 @@ Generate a complete, production-ready HTML application implementing this concept
 
                 {msg.role === 'user' && (
                   <div className="flex justify-end mt-1">
-                    <span className="text-xs text-gray-400">You • {msg.timestamp}</span>
+                    <span className="text-xs text-gray-700">You • {msg.timestamp}</span>
                   </div>
                 )}
               </div>
@@ -543,7 +543,7 @@ Generate a complete, production-ready HTML application implementing this concept
               type="text"
               onChange={handleInputChange}
               placeholder="Describe your app idea..."
-              className="w-full bg-gray-800 text-white placeholder-gray-400 rounded-xl px-4 py-3 pr-12 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+              className="w-full bg-gray-100/80 text-black placeholder-gray-400 rounded-xl px-4 py-3 pr-12 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-transparent transition-all"
               disabled={isLoading}
             />
             <motion.button
@@ -573,16 +573,16 @@ Generate a complete, production-ready HTML application implementing this concept
     return (
       <div className="p-4 h-full overflow-y-auto custom-scrollbar"> {/* Added custom-scrollbar */}
         <div className="mb-6">
-          <h2 className="text-xl font-bold text-white mb-4">MyGround</h2>
+          <h2 className="text-xl font-bold text-black mb-4">MyGround</h2>
 
           <div className="mb-4">
-            <div className="flex justify-between text-sm text-gray-400 mb-2">
+            <div className="flex justify-between text-sm text-gray-800 mb-2">
               <span>Creator Level</span>
               <span>{stats.progressValue || 0}%</span>
             </div>
-            <div className="h-3 bg-gray-700 rounded-full overflow-hidden">
+            <div className="h-3 bg-white rounded-xs overflow-hidden">
               <motion.div
-                className="h-full bg-gradient-to-r from-blue-500 to-purple-500"
+                className="h-full bg-black rounded-sm"
                 initial={{ width: 0 }}
                 animate={{ width: `${stats.progressValue || 0}%` }}
                 transition={{ duration: 0.5 }}
@@ -591,28 +591,28 @@ Generate a complete, production-ready HTML application implementing this concept
           </div>
 
           <div className="grid grid-cols-3 gap-3">
-            <div className="bg-gray-800 p-3 rounded-lg text-center border border-gray-700">
+            <div className="bg-gray-800 glass-light p-3 rounded-lg text-center border border-gray-700">
               <FiZap className="text-blue-500 mx-auto mb-1" />
-              <div className="text-white font-bold">{stats.totalIdeas || 0}</div>
-              <div className="text-xs text-gray-400">Ideas</div>
+              <div className="text-black font-bold">{stats.totalIdeas || 0}</div>
+              <div className="text-xs text-gray-800">Ideas</div>
             </div>
-            <div className="bg-gray-800 p-3 rounded-lg text-center border border-gray-700">
+            <div className="bg-gray-800 glass-light p-3 rounded-lg text-center border border-gray-700">
               <FiShare2 className="text-purple-500 mx-auto mb-1" />
-              <div className="text-white font-bold">{stats.sharedCount || 0}</div>
-              <div className="text-xs text-gray-400">Shared</div>
+              <div className="text-black font-bold">{stats.sharedCount || 0}</div>
+              <div className="text-xs text-gray-800">Shared</div>
             </div>
-            <div className="bg-gray-800 p-3 rounded-lg text-center border border-gray-700">
+            <div className="bg-gray-800 glass-light p-3 rounded-lg text-center border border-gray-700">
               <FiArrowRight className="text-green-500 mx-auto mb-1" />
-              <div className="text-white font-bold">{stats.sentToHQ || 0}</div>
-              <div className="text-xs text-gray-400">Sent to HQ</div>
+              <div className="text-black font-bold">{stats.sentToHQ || 0}</div>
+              <div className="text-xs text-gray-800">Sent to HQ</div>
             </div>
           </div>
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold text-white mb-3">Saved Ideas</h3>
+          <h3 className="text-lg font-semibold text-black mb-3">Saved Ideas</h3>
           {ideas.length === 0 ? (
-            <div className="text-center py-8 text-gray-400">
+            <div className="text-center py-8 text-gray-800">
               <FiBookmark className="mx-auto text-3xl mb-2 opacity-50" />
               <p>No saved ideas yet</p>
               <p className="text-sm">Start creating to build your portfolio!</p>
@@ -624,23 +624,23 @@ Generate a complete, production-ready HTML application implementing this concept
                   key={idea.id}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="bg-gray-800 p-4 rounded-lg border border-gray-700"
+                  className="bg-gray-800 glass p-4 rounded-lg border border-gray-700"
                 >
                   <div className="flex justify-between items-start mb-2">
-                    <h4 className="text-white font-medium text-sm">
+                    <h4 className="text-black font-medium text-sm">
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>
                         {idea.title}
                       </ReactMarkdown>
                     </h4>
                     <button
                       onClick={() => handleDeleteIdea(idea.id)}
-                      className="text-gray-400 hover:text-red-400 transition-colors"
+                      className="text-red-500 ml-3 transition-colors"
                     >
                       <FiTrash2 className="w-4 h-4" />
                     </button>
                   </div>
 
-                  <div className="text-gray-400 text-xs mb-2 markdown-content">
+                  <div className="text-gray-700 text-xs mb-2 markdown-content">
                     {/* Apply ReactMarkdown to idea.content */}
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>
                       {idea.content.substring(0, 250) + (idea.content.length > 250 ? '...' : '')}
@@ -782,7 +782,7 @@ Generate a complete, production-ready HTML application implementing this concept
     <div className="text-black flex flex-col max-w-md mx-auto min-h-screen">
       {/* Header */}
       <motion.div
-        className="py-3 border-b border-gray-700 sticky top-0 z-10" // Kept header background
+        className="py-3 border-b border-white sticky top-0 z-10" // Kept header background
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
       >
