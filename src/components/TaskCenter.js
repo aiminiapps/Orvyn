@@ -16,7 +16,7 @@ const TaskCenter = () => {
   const handlePurchasePass = (count) => {
     const success = purchasePass(count);
     if (!success) {
-      setError('Insufficient QGD Points');
+      setError('Insufficient ORVN Points');
       setTimeout(() => setError(null), 3000);
     }
   };
@@ -38,10 +38,7 @@ const TaskCenter = () => {
     <div className="text-white">
       {/* Header */}
       <div className="flex items-center justify-between pb-4">
-        <h2 className="text-3xl font-semibold text-white">Task Center</h2>
-        <div className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg">
-        <Image src='/agent/agentlogo.png' alt='logo' width={50} height={50}/>
-        </div>
+        <h2 className="text-3xl font-semibold text-black">Task Center</h2>
       </div>
 
       <div className="max-w-md mx-auto">
@@ -51,8 +48,8 @@ const TaskCenter = () => {
           <div className="flex items-center gap-3 mb-4">
             <SynaptAIIcon />
             <div>
-              <h3 className="text-xl font-medium text-gray-200">Daily Task</h3>
-              <p className="text-gray-300 text-sm">Earn Every day</p>
+              <h3 className="text-xl font-medium text-gray-900">Daily Task</h3>
+              <p className="text-gray-700 text-sm">Earn Every day</p>
             </div>
           </div>
 
@@ -62,13 +59,13 @@ const TaskCenter = () => {
               <div className="flex items-center gap-4">
                 <SynaptAIIcon />
                 <div>
-                  <h4 className="text-gray-200 font-semibold">Daily Reward</h4>
-                  <p className="text-gray-300 text-sm">100 QGD POINT</p>
+                  <h4 className="text-gray-900 font-semibold">Daily Reward</h4>
+                  <p className="text-gray-700 text-sm">100 ORVN POINT</p>
                 </div>
               </div>
               <div className="flex items-center">
                 <div className={`w-12 h-6 rounded-full p-1 transition-colors duration-300 ${
-                  tasks.dailyReward.completed ? 'bg-blue-500' : 'bg-gray-600'
+                  tasks.dailyReward.completed ? 'bg-pink-500' : 'bg-gray-300'
                 }`}>
                   <div className={`w-4 h-4 rounded-full bg-white transition-transform duration-300 ${
                     tasks.dailyReward.completed ? 'translate-x-6' : 'translate-x-0'
@@ -79,7 +76,7 @@ const TaskCenter = () => {
             {!tasks.dailyReward.completed && (
               <button
                 onClick={() => handleTask('dailyReward', 100)}
-                className="w-full mt-3 py-2 glass-light glass-blue rounded-xl text-gray-200 font-medium transition-all duration-300"
+                className="w-full mt-3 py-2 glass-light glass-blue rounded-xl text-gray-900 font-medium transition-all duration-300"
               >
                 Claim Reward
               </button>
@@ -92,8 +89,8 @@ const TaskCenter = () => {
               <div className="flex items-center gap-4">
                 <SynaptAIIcon />
                 <div>
-                  <h4 className="text-gray-200 font-semibold">RT Our Post</h4>
-                  <p className="text-gray-300 text-sm">1K QGD POINT</p>
+                  <h4 className="text-gray-900 font-semibold">RT Our Post</h4>
+                  <p className="text-gray-700 text-sm">1K ORVN POINT</p>
                 </div>
               </div>
               <div className="flex items-center">
@@ -108,8 +105,8 @@ const TaskCenter = () => {
             </div>
             {!tasks.rtPost.completed && (
               <button
-                onClick={() => handleTask('rtPost', 1000, () => window.open('https://x.com/qgdaispace/status/1940244323817464279', '_blank'))}
-                className="w-full mt-3 py-2 glass-light glass-blue rounded-xl text-gray-200 font-medium transition-all duration-300"
+                onClick={() => handleTask('rtPost', 1000, () => window.open('https://x.com/ORVNaispace/status/1940244323817464279', '_blank'))}
+                className="w-full mt-3 py-2 glass-light glass-blue rounded-xl text-gray-900 font-medium transition-all duration-300"
               >
                 Retweet & Claim
               </button>
@@ -122,8 +119,8 @@ const TaskCenter = () => {
           <div className="flex items-center gap-3 mb-4">
             <SynaptAIIcon />
             <div>
-              <h3 className="text-xl font-medium text-gray-200">Option Task</h3>
-              <p className="text-gray-300 text-sm">1/Task</p>
+              <h3 className="text-xl font-medium text-gray-900">Option Task</h3>
+              <p className="text-gray-700 text-sm">1/Task</p>
             </div>
           </div>
 
@@ -133,8 +130,8 @@ const TaskCenter = () => {
               <div className="flex items-center gap-4">
                 <SynaptAIIcon />
                 <div>
-                  <h4 className="text-gray-200 font-semibold">Follow X</h4>
-                  <p className="text-gray-300 text-sm">1K QGD POINT</p>
+                  <h4 className="text-gray-900 font-semibold">Follow X</h4>
+                  <p className="text-gray-700 text-sm">1K ORVN POINT</p>
                 </div>
               </div>
               <div className="flex items-center">
@@ -152,10 +149,10 @@ const TaskCenter = () => {
                 onClick={() =>
                   handleTask('followX', 1000, () => {
                     setTwitterFollowCompleted(true);
-                    window.open('https://x.com/qgdaispace', '_blank');
+                    window.open('https://x.com/ORVNaispace', '_blank');
                   })
                 }
-                className="w-full mt-3 py-2 glass-light glass-blue rounded-xl text-gray-200 font-medium transition-all duration-300"
+                className="w-full mt-3 py-2 glass-light glass-blue rounded-xl text-gray-900 font-medium transition-all duration-300"
               >
                 Follow & Claim
               </button>
@@ -168,8 +165,8 @@ const TaskCenter = () => {
               <div className="flex items-center gap-4">
                 <SynaptAIIcon />
                 <div>
-                  <h4 className="text-gray-200 font-semibold">Invite 5 users</h4>
-                  <p className="text-gray-300 text-sm">5K QGD POINT</p>
+                  <h4 className="text-gray-900 font-semibold">Invite 5 users</h4>
+                  <p className="text-gray-700 text-sm">5K ORVN POINT</p>
                 </div>
               </div>
               <div className="flex items-center">
@@ -185,7 +182,7 @@ const TaskCenter = () => {
             {!tasks.inviteFive.completed && (
               <button
                 disabled={tasks.inviteFive.completed}
-                className="w-full mt-3 py-2 glass-light glass-blue rounded-xl text-gray-200 font-medium transition-all duration-300"
+                className="w-full mt-3 py-2 glass-light glass-blue rounded-xl text-gray-900 font-medium transition-all duration-300"
               >
                 Invite & Claim
               </button>
@@ -194,8 +191,8 @@ const TaskCenter = () => {
         </div>
       </div>
       {/* Description */}
-      <p className="text-gray-300 mb-6 text-center leading-relaxed">
-          <span className="font-semibold text-gray-200">Use QGD Points to purchase a agent pass and activate your AI Agent.</span>  Once activated, you can submit your predictions and start earning rewards based on your performance.
+      <p className="text-gray-700 mb-6 text-center leading-relaxed">
+          <span className="font-semibold text-gray-900">Use ORVN Points to purchase a agent pass and activate your AI Agent.</span>  Once activated, you can submit your predictions and start earning rewards based on your performance.
         </p>
 
         {error && (
@@ -210,13 +207,13 @@ const TaskCenter = () => {
             onClick={() => handlePurchasePass(1)}
             className="flex-1 glass-light glass-blue py-4 rounded-2xl text-white "
           >
-            1 PASS / 500 QGD
+            1 PASS / 500 ORVN
           </button>
           <button
             onClick={() => handlePurchasePass(5)}
             className="flex-1 glass-light glass-blue py-4 rounded-2xl text-white "
           >
-            5 Agent / 2K QGD
+            5 Agent / 2K ORVN
           </button>
         </div>
       <div className='h-20'/>
