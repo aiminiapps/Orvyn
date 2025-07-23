@@ -63,14 +63,14 @@ const QuantumGallery = () => {
   const generateAIInsight = useCallback(async (project) => {
     setAiInsightLoading(true);
     try {
-      const response = await fetch("/api/agent", { // Using the same /api/agent route
+      const response = await fetch("/api/agent", { 
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: [
             {
               role: "system",
-              content: `You are QuantumGround AI. Provide a concise, engaging summary or key insight (2-3 sentences) about the following app/game concept. Focus on its core value proposition or a unique aspect. Respond directly, without greetings or conversational filler.
+              content: `You are Orvyn AI. Provide a concise, engaging summary or key insight (2-3 sentences) about the following app/game concept. Focus on its core value proposition or a unique aspect. Respond directly, without greetings or conversational filler.
               Example: "This revolutionary app redefines personal finance by integrating AI-driven budgeting with seamless investment tracking, making wealth management accessible to everyone."`
             },
             {
@@ -357,15 +357,15 @@ const QuantumGallery = () => {
         {filteredProjects.length === 0 ? (
           <div className="text-center py-12">
             <Image src='/agent/agentlogo.png' alt='logo' width={100} height={100} className='mx-auto my-4'/>
-            <h3 className="text-xl font-bold text-white mb-3">No Projects Found</h3>
-            <p className="text-gray-400 mb-6 max-w-sm mx-auto">
+            <h3 className="text-xl font-bold text-black mb-3">No Projects Found</h3>
+            <p className="text-gray-700 text-balance mb-6 max-w-sm mx-auto">
               It seems there are no projects matching your criteria. Start generating new ideas or adjust your filters!
             </p>
             <Link href='/?tab=SPAI'>
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-purple-500/40 transition-all"
+              className="bg-gradient-to-r glass-button from-purple-600 to-blue-600 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-purple-500/40 transition-all"
             >
               Create Your First Project
             </motion.button>
