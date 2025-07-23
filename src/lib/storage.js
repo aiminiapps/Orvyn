@@ -240,7 +240,7 @@ export const useStore = create(
         })),
     }),
     {
-      name: 'QGD-storage',
+      name: 'ORVN-storage',
       storage: createJSONStorage(() => safeStorage),
       partialize: (state) => ({
         user: state.user,

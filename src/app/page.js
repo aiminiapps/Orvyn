@@ -77,7 +77,7 @@ const EarningTimer = () => {
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="relative glass p-2 rounded-3xl border mt-3 overflow-hidden text-white min-h-[260px] flex flex-col justify-between items-center"
+      className="relative glass p-2 rounded-3xl border mt-3 overflow-hidden text-black min-h-[260px] flex flex-col justify-between items-center"
     >
       {/* Background Pulse Effect - Subtle */}
       <motion.div
@@ -95,13 +95,13 @@ const EarningTimer = () => {
       <div className="relative z-10 w-full flex items-center justify-between mb-8">
         <div className="flex items-center space-x-3">
           <div>
-            <p className="text-gray-300 text-sm">Next Reward</p>
-            <h3 className="text-2xl font-bold text-white tracking-wide">3,000 ORVN</h3>
+            <p className="text-gray-700 text-sm">Next Reward</p>
+            <h3 className="text-2xl font-bold text-black tracking-wide">3,000 ORVN</h3>
           </div>
         </div>
         <div className="flex glass-blue items-center space-x-2 text-xl font-mono bg-gray-700/50 backdrop-blur-sm px-4 py-2 rounded-xl border border-gray-600">
-          <FiClock className="text-blue-400" />
-          <span className="text-white">
+          <FiClock className="text-black" />
+          <span className="text-gray-800">
             {earningTimer.isActive ? formatTime(earningTimer.timeRemaining) : '00:00:00'}
           </span>
         </div>
@@ -133,7 +133,7 @@ const EarningTimer = () => {
         <motion.button
           onClick={() => !earningTimer.isActive && startEarningTimer(totalDuration)}
           disabled={buttonDisabled}
-          className={`w-full glass glass-pruple px-8 py-4 text-white font-semibold rounded-xl text-lg shadow-lg transform transition-all duration-300 flex items-center justify-center ${buttonClass} ${buttonDisabled ? 'opacity-60' : 'hover:scale-105 hover:shadow-xl'}`}
+          className={`w-full glass glass-pruple px-8 py-4 text-black font-semibold rounded-xl text-lg shadow-lg transform transition-all duration-300 flex items-center justify-center ${buttonClass} ${buttonDisabled ? 'opacity-60' : 'hover:scale-105 hover:shadow-xl'}`}
           whileHover={{ scale: buttonDisabled ? 1 : 1.05 }}
           whileTap={{ scale: buttonDisabled ? 1 : 0.95 }}
         >
@@ -157,10 +157,10 @@ const UserBalance = () => {
   return (
     <div className="flex gap-3 mb-1">
       <div className="flex-1 glass glass-blue rounded-xl p-2 text-center">
-        <div className="text-stone-200 font-medium text-[15px]">ORVN <span className='text-2xl'>{spaiPoints.toLocaleString()}</span></div>
+        <div className="text-stone-800 font-medium text-[15px]">ORVN <span className='text-2xl'>{spaiPoints.toLocaleString()}</span></div>
       </div>
       <div className="flex-1 glass glass-pruple rounded-xl p-4 text-center">
-        <div className="text-stone-200 font-medium text-[15px]">AI Agent <span className='text-2xl'>{agentTickets.toLocaleString()}</span></div>
+        <div className="text-stone-800 font-medium text-[15px]">AI Agent <span className='text-2xl'>{agentTickets.toLocaleString()}</span></div>
       </div>
     </div>
   );
@@ -192,8 +192,8 @@ const SocialTask = () => {
             </svg>
           </div>
           <div>
-            <h3 className="text-white font-semibold text-[16px]">Join ORVN official X</h3>
-            <p className="text-gray-200 text-[13px]">Follow on X for 1,000 ORVN Points</p>
+            <h3 className="text-black font-semibold text-[16px]">Join ORVN official X</h3>
+            <p className="text-gray-700 text-[13px]">Follow on X for 1,000 ORVN Points</p>
           </div>
         </div>
         <button
@@ -230,21 +230,18 @@ const NavigationButtons = ({ setActiveTab, earningTimer, startEarningTimer }) =>
     <div className="grid grid-cols-4 gap-2 mb-6">
       <button onClick={() => handleNavClick('task')}>
       <div className="glass rounded-xl py-3 flex items-center justify-center ">
-          <GoTasklist size={35} className='text-gray-300' />
+          <GoTasklist size={35} className='text-black' />
         </div>
-        <p className="text-gray-300">Task</p>
       </button>
       <button onClick={() => handleNavClick('SPAI')}>
         <div className="glass rounded-xl py-3 flex items-center justify-center ">
           <Image src="/agent/agentlogo.png" alt="ORVN" width={35} height={35} className='scale-150'/>
         </div>
-        <p className="text-gray-300">ORVN AI</p>
       </button>
       <button onClick={() => handleNavClick('invite')}>
       <div className="glass rounded-xl py-3 flex items-center justify-center ">
-        <GoPersonAdd size={35} className='text-gray-300' />
+        <GoPersonAdd size={35} className='text-black' />
         </div>
-        <p className="text-gray-300">Invite</p>
       </button>
       <button
         onClick={() => {
@@ -258,9 +255,8 @@ const NavigationButtons = ({ setActiveTab, earningTimer, startEarningTimer }) =>
         )}
       >
         <div className="glass rounded-xl py-3 flex items-center justify-center ">
-          <GoIssueReopened size={35}  className='text-gray-300' />
+          <GoIssueReopened size={35}  className='text-black' />
         </div>
-        <p className="text-gray-300">Start</p>
       </button>
     </div>
   );
@@ -332,8 +328,8 @@ function TelegramMiniApp() {
       <div className="w-full flex justify-between items-center pb-3 px-1">
         <Image src="/logo.png" alt="Logo" width={200} height={100} priority />
         <div className="text-right">
-          <p className="text-gray-200 text-sm">Welcome</p>
-          <p className="text-white text-lg font-semibold">
+          <p className="text-gray-800 text-sm">Welcome</p>
+          <p className="text-black text-lg font-semibold">
             {user?.first_name || 'Loading...'}
           </p>
         </div>
