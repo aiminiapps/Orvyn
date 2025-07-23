@@ -297,18 +297,18 @@ const QuantumGallery = () => {
   );
 
   return (
-    <div className="h-full text-white flex flex-col">
+    <div className="h-full text-black flex flex-col">
       {/* Header */}
       <div className="border-b border-gray-800 sticky top-0 z-20">
         <div className="flex items-center justify-between mb-4 px-2 pt-4">
           <div>
-            <h1 className="text-2xl font-extrabold text-white">Project Gallery</h1>
-            <p className="text-sm text-gray-400">Discover and manage your brilliant ideas</p>
+            <h1 className="text-2xl font-extrabold text-black">Project Gallery</h1>
+            <p className="text-sm text-gray-700">Discover and manage your brilliant ideas</p>
           </div>
           <div className="flex items-center space-x-2">
             <button
               onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}
-              className="p-2 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors text-gray-300"
+              className="p-2 bg-white/60 rounded-lg transition-colors text-gray-800"
               title={viewMode === 'grid' ? 'Switch to List View' : 'Switch to Grid View'}
             >
               {viewMode === 'grid' ? <FiList className="w-5 h-5" /> : <FiGrid className="w-5 h-5" />}
@@ -318,13 +318,13 @@ const QuantumGallery = () => {
 
         {/* Search */}
         <div className="relative mb-4 px-4">
-          <FiSearch className="absolute left-7 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+          <FiSearch className="absolute left-7 top-1/2 transform -translate-y-1/2 text-gray-800 w-5 h-5" />
           <input
             type="text"
             placeholder="Search projects by title or content..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-gray-800 text-white placeholder-gray-500 rounded-xl pl-12 pr-4 py-3 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm"
+            className="w-full bg-white/70 text-black placeholder-gray-500 rounded-xl pl-12 pr-4 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#9A80EB] focus:border-transparent text-sm"
           />
         </div>
 
@@ -339,7 +339,7 @@ const QuantumGallery = () => {
               key={filterOption.id}
               onClick={() => setFilter(filterOption.id)}
               whileTap={{ scale: 0.95 }}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap border ${
+              className={`flex items-center glass-dark space-x-2 px-4 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap border ${
                 filter === filterOption.id
                   ? 'bg-blue-600 text-white border-transparent shadow-md shadow-purple-500/30'
                   : 'bg-gray-800 text-gray-400 hover:text-white hover:bg-gray-700 border-gray-700'
