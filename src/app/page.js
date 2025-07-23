@@ -330,7 +330,7 @@ function TelegramMiniApp() {
   const TopNav = () => (
     <div>
       <div className="w-full flex justify-between items-center pb-3 px-1">
-        <Image src="/logo.png" alt="Logo" width={250} height={100} priority />
+        <Image src="/logo.png" alt="Logo" width={200} height={100} priority />
         <div className="text-right">
           <p className="text-gray-200 text-sm">Welcome</p>
           <p className="text-white text-lg font-semibold">
@@ -424,6 +424,16 @@ function TelegramMiniApp() {
   return (
     <Suspense fallback={<CustomLoader />}>
       <div className="min-h-screen max-w-md w-full orbitron mx-auto text-white flex flex-col items-center p-4 relative overflow-hidden">
+      <div className="fixed top-0 inset-0 -z-10">
+            <Image
+              src="/background.svg"
+              alt="Background"
+              layout="fill"
+              objectFit="cover"
+              priority
+              className='opacity-100'
+            />
+        </div>
           <div className="w-full">
             <TopNav />
             <SearchParamsWrapper setActiveTab={setActiveTab} renderContent={renderContent} />
