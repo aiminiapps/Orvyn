@@ -5,24 +5,49 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 
+// Import new, more rounded and visually appealing React Icons
+import { 
+    IoPersonAddOutline,   // Person Add for Invite
+    IoCheckmarkDoneOutline // Checkmark/Done for Task
+} from 'react-icons/io5'; 
+import { FiHome } from "react-icons/fi";
+import { IoLogoAppleAr } from "react-icons/io5";
+
+
 export default function BottomNav({ activeTab, setActiveTab }) {
     const [isVisible, setIsVisible] = useState(true);
 
     const navItems = [
-        { id: 'home', icon: '/bottomnav/home.svg', label: 'Agent' },
-        { id: 'dataCenter', icon: '/bottomnav/ai-tasks.svg', label: 'Data center' },
+        { 
+            id: 'home', 
+            icon: FiHome, // New Icon
+            label: 'Agent' // Label kept in data for accessibility if needed, but not rendered
+        },
+        { 
+            id: 'dataCenter', 
+            icon:IoLogoAppleAr, // New Icon
+            label: 'Data center' 
+        },
         { 
             id: 'SPAI', 
-            icon: '/agent/agentlogo.png', 
+            icon: '/agent/agentlogo.png', // Special icon remains
             label: 'SPAI',
             isSpecial: true
         },
-        { id: 'invite', icon: '/bottomnav/invite.svg', label: 'Invite' },
-        { id: 'task', icon: '/bottomnav/tasks.svg', label: 'Task' },
+        { 
+            id: 'invite', 
+            icon: IoPersonAddOutline, // New Icon
+            label: 'Invite' 
+        },
+        { 
+            id: 'task', 
+            icon: IoCheckmarkDoneOutline, // New Icon
+            label: 'Task' 
+        },
     ];
 
     return (
-        <div className="glass-dark w-full bottomnav backdrop-blur-sm rounded-t-xl py-1 shadow-xl">
+        <div className="glass-light w-full bottomnav backdrop-blur-sm rounded-t-xl py-1 shadow-xl">
             <nav className={cn(
                 "flex justify-around items-center w-full transition-all duration-300 transform",
                 isVisible ? "translate-y-0 opacity-100" : "translate-y-20 opacity-0"
@@ -44,31 +69,42 @@ export default function BottomNav({ activeTab, setActiveTab }) {
                             activeTab === item.id && !item.isSpecial
                                 ? "text-white"
                                 : "",
-                            item.isSpecial ? "" : "mb-1"
+                            // Removed 'mb-1' for non-special icons to compensate for label removal
                         )}>
-                            <Image 
-                                src={item.icon} 
-                                width={50} 
-                                height={50} 
-                                quality={80} 
-                                alt={item.label} 
-                                className={cn(
-                                    activeTab === item.id 
-                                        ? "scale-[67%]" 
-                                        : "scale-[65%]",
-                                    item.isSpecial ? "scale-[105%] mt-1" : ""
-                                )}
-                            />
+                            {item.isSpecial ? (
+                                <Image 
+                                    src={item.icon} 
+                                    width={50} 
+                                    height={50} 
+                                    quality={80} 
+                                    alt={item.label} 
+                                    className={cn(
+                                        activeTab === item.id 
+                                            ? "scale-[105%]"
+                                            : "scale-[100%]",
+                                        "mt-1" // Keep the margin top for special icon
+                                    )}
+                                />
+                            ) : (
+                                <item.icon 
+                                    size={28} // Slightly larger size for better visibility without text
+                                    className={cn(
+                                        "transition-colors duration-300",
+                                        activeTab === item.id ? "text-black" : "text-gray-600 group-hover:text-white"
+                                    )}
+                                />
+                            )}
                         </div>
-                        <span className={cn(
-                            "text-[10px] font-medium transition-all duration-300 hidden",
+                        {/* Label text removed as requested */}
+                        {/* <span className={cn(
+                            "text-[10px] font-medium transition-all duration-300",
                             activeTab === item.id
                                 ? "opacity-100 text-white"
                                 : "opacity-70 text-gray-400",
                             item.isSpecial ? "mt-1" : ""
                         )}>
                             {item.label}
-                        </span>
+                        </span> */}
                         {activeTab === item.id && (
                             <div className="absolute hidden -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-green-400 rounded-full" />
                         )}
