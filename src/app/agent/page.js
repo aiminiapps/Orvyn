@@ -3,15 +3,10 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FiSend,
-  FiHome,
-  FiBookmark,
   FiShare2,
   FiArrowRight,
-  FiUser,
-  FiZap,
   FiStar,
   FiTrendingUp,
-  FiTrash2,
   FiCode,
   FiDownload,
   FiX,
@@ -30,7 +25,6 @@ const Orvyn = () => {
   const [isTyping, setIsTyping] = useState(false);
   const [showDownloadModal, setShowDownloadModal] = useState(false);
   const [generatedCode, setGeneratedCode] = useState('');
-  const [hasInputText, setHasInputText] = useState(false);
   const [showHQProcessingModal, setShowHQProcessingModal] = useState(false);
   const [hqProcessingStage, setHqProcessingStage] = useState('processing');
 
@@ -62,12 +56,6 @@ const Orvyn = () => {
     requestAnimationFrame(scrollToBottom);
   }, [conversation, isTyping]);
 
-  // Input change handler - Fixed to work properly on first click
-  const handleInputChange = useCallback((e) => {
-    const value = e.target.value.trim();
-    setHasInputText(value.length > 0);
-  }, []);
-
   // Send message function
   const sendMessage = async (event) => {
     event.preventDefault();
@@ -75,10 +63,9 @@ const Orvyn = () => {
     const messageText = inputRef.current ? inputRef.current.value.trim() : '';
     if (!messageText || isLoading) return;
 
-    // Clear input and reset state
+    // Clear input
     if (inputRef.current) {
       inputRef.current.value = '';
-      setHasInputText(false);
       inputRef.current.focus();
     }
 
@@ -464,14 +451,13 @@ Generate a complete, production-ready HTML application implementing this concept
             <input
               ref={inputRef}
               type="text"
-              onChange={handleInputChange}
               placeholder="Describe your app idea..."
               className="w-full bg-gray-100/80 text-black placeholder-gray-400 rounded-xl px-4 py-3 pr-12 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-transparent transition-all"
               disabled={isLoading}
             />
             <motion.button
               type="submit"
-              disabled={!hasInputText || isLoading}
+              disabled={isLoading}
               className="absolute right-2 top-1/2 transform -translate-y-1/2 w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white disabled:opacity-50 disabled:cursor-not-allowed"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
