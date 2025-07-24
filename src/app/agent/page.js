@@ -536,7 +536,7 @@ Generate a complete, production-ready HTML application implementing this concept
         )}
       </div>
 
-      <div className="py-3 px-1 border-t border-gray-700">
+      <div className="py-3 px-1">
         <form onSubmit={sendMessage} className="flex items-center space-x-3">
           <div className="flex-1 relative">
             <input
