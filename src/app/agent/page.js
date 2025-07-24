@@ -424,7 +424,7 @@ Generate a complete, production-ready HTML application implementing this concept
 
   // Chat view component
   const ChatView = () => (
-    <div className="flex flex-col h-full min-h-[80vh]">
+    <div className="flex flex-col h-full min-h-[85vh] max-h-[85vh] overflow-hidden">
       <div
         ref={chatContainerRef}
         className="flex-1 overflow-y-auto py-4 space-y-4 px-4 custom-scrollbar" // Added custom-scrollbar class
@@ -811,10 +811,10 @@ Generate a complete, production-ready HTML application implementing this concept
         </div>
 
         {/* Navigation */}
-        <div className="flex justify-around mt-2">
+        <div className="justify-around mt-2 hidden">
           {[
             { id: 'chat', icon: FiHome, label: 'Generate' },
-            { id: 'myground', icon: FiUser, label: 'MyGround' },
+            // { id: 'myground', icon: FiUser, label: 'MyGround' },
           ].map((tab) => (
             <button
               key={tab.id}
