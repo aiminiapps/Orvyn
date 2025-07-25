@@ -250,7 +250,7 @@ Concept: "${idea.title}: ${idea.description}"`;
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.3 }}
-                  className="bg-gray-800 glass p-6 rounded-2xl border border-gray-700 shadow-xl w-full max-w-md mx-auto mb-4 custom-scrollbar overflow-y-auto max-h-[70vh]"
+                  className="bg-gray-800 glass p-6 rounded-2xl border border-gray-700 shadow-xl w-full max-w-md mx-auto mb-4 custom-scrollbar overflow-y-auto h-fit"
                   ref={aiResponseContainerRef}
                 >
                   <div className="flex items-center space-x-3 mb-3">
