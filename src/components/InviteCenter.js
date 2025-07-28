@@ -18,8 +18,8 @@ function InviteCenter() {
   }, []);
 
   const generateInviteLink = () => {
-    const baseUrl = 'https://t.me/orvynai';
-    return `https://t.me/orvynai`;
+    const baseUrl = 'https://t.me/orvynai_bot';
+    return `https://t.me/orvynai_bot`;
   };
 
   const handleCopyCode = async () => {
